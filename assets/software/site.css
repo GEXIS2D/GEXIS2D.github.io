@@ -413,3 +413,27 @@ main{min-height:calc(100vh - 145px)}.home-page{padding-bottom:64px}
     font-size: 22px;
   }
 }
+
+/* Source figures from the soil model documentation. */
+.soil-model-detail .soil-model-figure {
+  width: min(100%, 560px);
+  margin: 24px auto 28px;
+  text-align: center;
+}
+.soil-model-detail .soil-model-figure-wide { width: min(100%, 820px); }
+.soil-model-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 440px;
+  object-fit: contain;
+}
+.soil-model-figure figcaption {
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
+}
+@media (max-width: 700px) {
+  .soil-model-detail .soil-model-figure { margin: 20px auto 24px; }
+}
