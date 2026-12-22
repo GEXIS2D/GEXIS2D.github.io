@@ -414,19 +414,18 @@ main{min-height:calc(100vh - 145px)}.home-page{padding-bottom:64px}
   }
 }
 
-/* Source figures from the soil model documentation. */
+/* Match the Word document's figure widths at the desktop layout size. */
 .soil-model-detail .soil-model-figure {
-  width: min(100%, 560px);
+  width: min(100%, 9cm);
   margin: 24px auto 28px;
   text-align: center;
 }
-.soil-model-detail .soil-model-figure-wide { width: min(100%, 820px); }
+#high-cycle-accumulation .soil-model-figure { width: min(100%, 12cm); }
+#anisotropic-clay .soil-model-figure { width: min(100%, calc(15.76cm + 16px)); }
 .soil-model-figure img {
   display: block;
   width: 100%;
   height: auto;
-  max-height: 440px;
-  object-fit: contain;
 }
 .soil-model-figure figcaption {
   margin-top: 12px;
@@ -440,10 +439,12 @@ main{min-height:calc(100vh - 145px)}.home-page{padding-bottom:64px}
 
 .soil-model-figure-pair {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  /* The columns follow the native image aspect ratios, giving both images the same height. */
+  grid-template-columns: minmax(0, 1.537961fr) minmax(0, 1.586245fr);
   gap: 16px;
-  align-items: center;
+  align-items: start;
 }
 @media (max-width: 700px) {
+  #anisotropic-clay .soil-model-figure { width: min(100%, 8cm); }
   .soil-model-figure-pair { grid-template-columns: minmax(0, 1fr); }
 }
