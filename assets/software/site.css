@@ -414,14 +414,19 @@ main{min-height:calc(100vh - 145px)}.home-page{padding-bottom:64px}
   }
 }
 
-/* Match the Word document's figure widths at the desktop layout size. */
+/* Scale the Word document's figure widths together. */
 .soil-model-detail .soil-model-figure {
-  width: min(100%, 9cm);
+  --soil-figure-scale: 1.2;
+  width: min(100%, calc(9cm * var(--soil-figure-scale)));
   margin: 24px auto 28px;
   text-align: center;
 }
-#high-cycle-accumulation .soil-model-figure { width: min(100%, 12cm); }
-#anisotropic-clay .soil-model-figure { width: min(100%, calc(15.76cm + 16px)); }
+#high-cycle-accumulation .soil-model-figure {
+  width: min(100%, calc(12cm * var(--soil-figure-scale)));
+}
+#anisotropic-clay .soil-model-figure {
+  width: min(100%, calc(15.76cm * var(--soil-figure-scale) + 16px));
+}
 .soil-model-figure img {
   display: block;
   width: 100%;
@@ -445,6 +450,8 @@ main{min-height:calc(100vh - 145px)}.home-page{padding-bottom:64px}
   align-items: start;
 }
 @media (max-width: 700px) {
-  #anisotropic-clay .soil-model-figure { width: min(100%, 8cm); }
+  #anisotropic-clay .soil-model-figure {
+    width: min(100%, calc(8cm * var(--soil-figure-scale)));
+  }
   .soil-model-figure-pair { grid-template-columns: minmax(0, 1fr); }
 }
