@@ -416,7 +416,7 @@ main{min-height:calc(100vh - 145px)}.home-page{padding-bottom:64px}
 
 /* Scale the Word document's figure widths together. */
 .soil-model-detail .soil-model-figure {
-  --soil-figure-scale: 1.2;
+  --soil-figure-scale: 1.44;
   width: min(100%, calc(9cm * var(--soil-figure-scale)));
   margin: 24px auto 28px;
   text-align: center;
